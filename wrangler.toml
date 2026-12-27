@@ -1,4 +1,4 @@
-name = "Subdomain"
+name = "subdomain"
 main = "worker.js"
 compatibility_date = "2025-09-01"
 
