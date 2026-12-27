@@ -446,30 +446,28 @@ function page(lang, body, status = 200) {
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>noxcoredev.online</title>
 <style>
-  body{font-family:system-ui,sans-serif;margin:0;background:#fff;color:#0b2e6b}
-  header{background:#1e5fd8;color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
-  header a{color:#fff;text-decoration:none;margin-left:8px;opacity:.7}
+  body{font-family:system-ui,-apple-system,sans-serif;margin:0;background:#000;color:#f5f5f7}
+  header{background:#111;color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;border-bottom:1px solid #2c2c2e}
+  header a{color:#fff;text-decoration:none;margin-left:8px;opacity:.6}
   header a.on{opacity:1;font-weight:bold}
   main{max-width:720px;margin:24px auto;padding:0 16px}
-  .card{border:2px solid #1e5fd8;border-radius:12px;padding:16px;margin:12px 0}
-  button,.btn{background:#1e5fd8;color:#fff;border:0;border-radius:8px;padding:10px 16px;cursor:pointer;text-decoration:none;display:inline-block;font-size:15px}
-  button.danger{background:#fff;color:#c0392b;border:2px solid #c0392b}
-  input,select{padding:8px;border:1px solid #1e5fd8;border-radius:6px;margin:4px 4px 4px 0}
+  .card{background:#1c1c1e;border-radius:20px;padding:18px;margin:12px 0}
+  button,.btn{background:#fff;color:#000;border:0;border-radius:999px;padding:10px 18px;cursor:pointer;text-decoration:none;display:inline-block;font-size:15px;font-weight:600}
+  button.danger{background:#2c2c2e;color:#ff453a}
+  input,select{padding:10px;background:#2c2c2e;color:#fff;border:0;border-radius:12px;margin:4px 4px 4px 0}
   table{width:100%;border-collapse:collapse;margin:8px 0}
-  th,td{text-align:left;padding:6px;border-bottom:1px solid #d6e4fb;word-break:break-all}
-  .err{color:#c0392b}
-  footer{text-align:center;color:#1e5fd8;padding:24px;font-size:13px}
-  .hero{background:#1e5fd8;color:#fff;border-radius:14px;padding:28px 20px;margin:12px 0}
+  th,td{text-align:left;padding:8px 6px;border-bottom:1px solid #2c2c2e;word-break:break-all}
+  .err{color:#ff453a}
+  footer{text-align:center;color:#8e8e93;padding:24px;font-size:13px}
+  .hero{background:linear-gradient(135deg,#1c1c1e,#3a3a3c);border-radius:24px;padding:28px 20px;margin:12px 0}
   .hero h1{margin:0 0 8px;font-size:26px}
-  .hero p{margin:0 0 16px;opacity:.9}
-  .hero .btn{background:#fff;color:#1e5fd8}
+  .hero p{margin:0 0 16px;color:#aeaeb2}
   .search{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
-  .search input{flex:1 1 180px;min-width:0;padding:12px;border-radius:8px;border:0}
-  .search span{font-weight:bold}
-  .search button{background:#fff;color:#1e5fd8}
+  .search input{flex:1 1 180px;min-width:0}
+  .search span{font-weight:600;color:#aeaeb2}
   .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:12px 0}
-  .features div{border:2px solid #1e5fd8;border-radius:12px;padding:14px}
-  .features strong{display:block;margin-bottom:4px}
+  .features div{background:#1c1c1e;border-radius:20px;padding:16px;color:#aeaeb2}
+  .features strong{display:block;margin-bottom:6px;color:#fff}
 </style>
 </head>
 <body>
