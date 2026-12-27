@@ -1,0 +1,12 @@
+name = "Subdomain"
+main = "worker.js"
+compatibility_date = "2025-09-01"
+
+routes = [
+  { pattern = "*.noxcoredev.online/*", zone_name = "noxcoredev.online" },
+  { pattern = "noxcoredev.online/*", zone_name = "noxcoredev.online" }
+]
+
+[[kv_namespaces]]
+binding = "SUBS"
+id = "b7994781b1724bca84b4957227d1c592"
