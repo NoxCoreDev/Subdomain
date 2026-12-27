@@ -36,6 +36,11 @@ const STR = {
     loginFailed: "Connexion échouée, réessaie.",
     back: "Retour",
     footer: "Sous-domaines gratuits, sans frais.",
+    heroTitle: "Ton sous-domaine gratuit",
+    heroText: "Réserve un nom sur noxcoredev.online et pointe-le vers ton serveur ou ton hébergeur.",
+    f1: "Gratuit", f1t: "Aucun frais, pour toujours.",
+    f2: "Ton serveur", f2t: "Enregistrements A, AAAA, CNAME et TXT gérés depuis ce panneau.",
+    f3: "Sécurisé", f3t: "Trafic direct vers ta cible, sans intermédiaire.",
   },
   en: {
     welcome: "Create your free subdomain on noxcoredev.online and manage its DNS records.",
@@ -64,6 +69,11 @@ const STR = {
     loginFailed: "Sign-in failed, please try again.",
     back: "Back",
     footer: "Free subdomains, no cost.",
+    heroTitle: "Your free subdomain",
+    heroText: "Reserve a name on noxcoredev.online and point it to your server or host.",
+    f1: "Free", f1t: "No cost, ever.",
+    f2: "Your server", f2t: "A, AAAA, CNAME and TXT records managed from this panel.",
+    f3: "Secure", f3t: "Direct traffic to your target, no middleman.",
   },
   es: {
     welcome: "Crea tu subdominio gratuito en noxcoredev.online y gestiona sus registros DNS.",
@@ -92,6 +102,11 @@ const STR = {
     loginFailed: "Error al iniciar sesión, inténtalo de nuevo.",
     back: "Volver",
     footer: "Subdominios gratuitos, sin coste.",
+    heroTitle: "Tu subdominio gratuito",
+    heroText: "Reserva un nombre en noxcoredev.online y apúntalo a tu servidor o hosting.",
+    f1: "Gratis", f1t: "Sin coste, para siempre.",
+    f2: "Tu servidor", f2t: "Registros A, AAAA, CNAME y TXT gestionados desde este panel.",
+    f3: "Seguro", f3t: "Tráfico directo a tu destino, sin intermediarios.",
   },
 };
 
@@ -153,7 +168,13 @@ async function panel(request, env, url, lang) {
 async function dashboard(user, env, lang) {
   const t = STR[lang];
   if (!user) {
-    return page(lang, `<div class="card"><p>${t.welcome}</p><a class="btn" href="/auth/google">${t.login}</a></div>`);
+    return page(lang, `
+    <section class="hero">
+      <h1>${t.heroTitle}</h1>
+      <p>${t.heroText}</p>
+      <a class="btn" href="/auth/google">${t.login}</a>
+    </section>
+    ${features(t)}`);
   }
 
   let cards = "";
@@ -187,15 +208,16 @@ async function dashboard(user, env, lang) {
       <p>${esc(user.name || user.email)}</p>
       <form method="POST" action="/logout"><button class="danger">${t.logout}</button></form>
     </div>
-    <div class="card">
-      <h2>${t.newSub}</h2>
-      <form method="POST" action="/subdomains">
-        <label>${t.nameLabel}<br>
-          <input name="name" required pattern="[a-z0-9][a-z0-9-]{0,30}[a-z0-9]" placeholder="monnom"> .${BASE}
-        </label>
+    <section class="hero">
+      <h1>${t.heroTitle}</h1>
+      <p>${t.heroText}</p>
+      <form method="POST" action="/subdomains" class="search">
+        <input name="name" required pattern="[a-z0-9][a-z0-9-]{0,30}[a-z0-9]" placeholder="${t.nameLabel}">
+        <span>.${BASE}</span>
         <button>${t.create}</button>
       </form>
-    </div>
+    </section>
+    ${features(t)}
     <h2>${t.mine}</h2>
     ${cards || `<p>${t.none}</p>`}`);
 }
@@ -398,6 +420,14 @@ function randomHex(bytes) {
 const esc = (s) =>
   String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
+function features(t) {
+  return `<div class="features">
+    <div><strong>${t.f1}</strong>${t.f1t}</div>
+    <div><strong>${t.f2}</strong>${t.f2t}</div>
+    <div><strong>${t.f3}</strong>${t.f3t}</div>
+  </div>`;
+}
+
 function redirect(location) {
   return new Response(null, { status: 303, headers: { location } });
 }
@@ -429,6 +459,17 @@ function page(lang, body, status = 200) {
   th,td{text-align:left;padding:6px;border-bottom:1px solid #d6e4fb;word-break:break-all}
   .err{color:#c0392b}
   footer{text-align:center;color:#1e5fd8;padding:24px;font-size:13px}
+  .hero{background:#1e5fd8;color:#fff;border-radius:14px;padding:28px 20px;margin:12px 0}
+  .hero h1{margin:0 0 8px;font-size:26px}
+  .hero p{margin:0 0 16px;opacity:.9}
+  .hero .btn{background:#fff;color:#1e5fd8}
+  .search{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+  .search input{flex:1 1 180px;min-width:0;padding:12px;border-radius:8px;border:0}
+  .search span{font-weight:bold}
+  .search button{background:#fff;color:#1e5fd8}
+  .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:12px 0}
+  .features div{border:2px solid #1e5fd8;border-radius:12px;padding:14px}
+  .features strong{display:block;margin-bottom:4px}
 </style>
 </head>
 <body>
